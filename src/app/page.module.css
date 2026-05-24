@@ -1,142 +1,433 @@
-.page {
-  --background: #fafafa;
-  --foreground: #fff;
-
-  --text-primary: #000;
-  --text-secondary: #666;
-
-  --button-primary-hover: #383838;
-  --button-secondary-hover: #f2f2f2;
-  --button-secondary-border: #ebebeb;
-
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-geist-sans);
+.pageWrapper {
+  padding-top: 100px;
   background-color: var(--background);
 }
 
-.main {
-  display: flex;
-  flex: 1;
+/* ---------------- HERO SECTION ---------------- */
+.heroSection {
+  padding: 4rem 0;
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: stretch;
+}
+
+.heroLeft {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  height: 100%;
+  min-height: 600px;
+}
+
+.heroImgMain {
   width: 100%;
-  max-width: 800px;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: space-between;
-  background-color: var(--foreground);
-  padding: 120px 60px;
+  height: 100%;
+  object-fit: cover;
 }
 
-.intro {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
-  gap: 24px;
-}
-
-.intro h1 {
-  max-width: 320px;
-  font-size: 40px;
-  font-weight: 600;
-  line-height: 48px;
-  letter-spacing: -2.4px;
-  text-wrap: balance;
-  color: var(--text-primary);
-}
-
-.intro p {
-  max-width: 440px;
-  font-size: 18px;
-  line-height: 32px;
-  text-wrap: balance;
-  color: var(--text-secondary);
-}
-
-.intro a {
+.heroBtnFloating {
+  position: absolute;
+  bottom: 2rem;
+  left: 2rem;
+  background: #111;
+  color: #fff;
+  border: none;
+  padding: 1rem 2rem;
+  border-radius: 50px;
   font-weight: 500;
-  color: var(--text-primary);
-}
-
-.ctas {
   display: flex;
-  flex-direction: row;
-  width: 100%;
-  max-width: 440px;
-  gap: 16px;
-  font-size: 14px;
-}
-
-.ctas a {
-  display: flex;
-  justify-content: center;
   align-items: center;
+  gap: 0.5rem;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.heroRight {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.heroCardLight {
+  background: var(--surface);
+  border-radius: 24px;
+  padding: 2rem;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 380px;
+  overflow: hidden;
+}
+
+.cardLightContent {
+  position: relative;
+  z-index: 2;
+}
+
+.cardLabel {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+}
+
+.heroCardLight h2 {
+  font-family: var(--font-playfair), serif;
+  font-size: 3rem;
+  line-height: 1;
+  font-weight: 400;
+  color: var(--text);
+}
+
+.cardLightImg {
+  position: absolute;
+  bottom: 0;
+  right: -2rem;
+  height: 90%;
+  object-fit: contain;
+  z-index: 1;
+}
+
+.iconBtnFloating {
+  position: absolute;
+  bottom: 2rem;
+  left: 2rem;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #000;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  z-index: 2;
+  transition: transform 0.3s ease;
+}
+
+.iconBtnFloating:hover {
+  transform: scale(1.1);
+}
+
+.heroCardDark {
+  background: var(--text);
+  color: #fff;
+  border-radius: 24px;
+  padding: 3rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.heroCardDark h2 {
+  font-family: var(--font-playfair), serif;
+  font-size: 3.5rem;
+  line-height: 1.1;
+  font-weight: 400;
+  margin-bottom: 1.5rem;
+}
+
+.heroCardDark p {
+  color: rgba(255,255,255,0.7);
+  font-size: 1.1rem;
+  margin-bottom: 2rem;
+  max-width: 90%;
+}
+
+/* ---------------- QUOTE SECTION ---------------- */
+.quoteSection {
+  padding: 6rem 0;
+}
+
+.quoteContent {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.quoteText {
+  font-family: var(--font-playfair), serif;
+  font-size: 4rem;
+  line-height: 1.2;
+  font-weight: 400;
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.inlineImage {
+  display: inline-block;
+  width: 120px;
+  height: 50px;
+  border-radius: 50px;
+  background-size: cover;
+  background-position: center;
+  vertical-align: middle;
+  margin: 0 0.5rem;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.quoteSubtext {
+  max-width: 600px;
+  margin: 0 auto;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+/* ---------------- BENTO GRID SECTION ---------------- */
+.bentoSection {
+  padding: 6rem 0;
+}
+
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 3rem;
+}
+
+.sectionHeader h2 {
+  font-family: var(--font-playfair), serif;
+  font-size: 3.5rem;
+  font-weight: 400;
+  margin: 0;
+}
+
+.sectionHeader p {
+  max-width: 500px;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+.bentoGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(2, 300px);
+  gap: 1.5rem;
+}
+
+.bentoCardLight {
+  background: var(--surface);
+  border-radius: 20px;
+  position: relative;
+  overflow: hidden;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.bentoCardLight img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+}
+
+.bentoContent {
+  position: relative;
+  z-index: 2;
+  margin-top: auto;
+  background: rgba(255,255,255,0.8);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 1rem;
+  border-radius: 12px;
+}
+
+.bentoContent h3 {
+  font-family: var(--font-playfair), serif;
+  font-size: 1.5rem;
+  margin-bottom: 0.2rem;
+}
+
+.bentoContent p {
+  font-size: 0.85rem;
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.iconBtnAbsolute {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  width: 40px;
   height: 40px;
-  padding: 0 16px;
-  border-radius: 128px;
-  border: 1px solid transparent;
-  transition: 0.2s;
-  cursor: pointer;
-  width: fit-content;
-  font-weight: 500;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  transition: transform 0.3s ease;
 }
 
-a.primary {
-  background: var(--text-primary);
-  color: var(--background);
-  gap: 8px;
+.iconBtnAbsolute:hover {
+  transform: scale(1.1);
 }
 
-a.secondary {
-  border-color: var(--button-secondary-border);
+.bentoCardDark {
+  background: var(--text);
+  color: #fff;
+  border-radius: 20px;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
 }
 
-/* Enable hover only on non-touch devices */
-@media (hover: hover) and (pointer: fine) {
-  a.primary:hover {
-    background: var(--button-primary-hover);
-    border-color: transparent;
-  }
+.bentoCardDark h3 {
+  font-family: var(--font-playfair), serif;
+  font-size: 2rem;
+  font-weight: 400;
+  margin-bottom: 1rem;
+}
 
-  a.secondary:hover {
-    background: var(--button-secondary-hover);
-    border-color: transparent;
+.bentoCardDark p {
+  color: rgba(255,255,255,0.7);
+  font-size: 0.95rem;
+}
+
+.bentoCardLarge {
+  grid-column: span 2;
+  grid-row: span 2;
+  border-radius: 20px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  padding: 2rem;
+}
+
+.bentoCardLarge img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+}
+
+.bentoContentLarge {
+  position: relative;
+  z-index: 2;
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  padding: 2.5rem;
+  border-radius: 16px;
+  max-width: 90%;
+}
+
+.bentoContentLarge h2 {
+  font-family: var(--font-playfair), serif;
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.bentoContentLarge p {
+  color: var(--text-muted);
+}
+
+/* ---------------- BOTTOM SECTION ---------------- */
+.bottomSection {
+  padding: 2rem 0 6rem;
+}
+
+.bottomImageWrapper {
+  border-radius: 24px;
+  overflow: hidden;
+  height: 500px;
+  width: 100%;
+  position: relative;
+}
+
+.bottomImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bottomOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.7));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.bottomOverlayContent {
+  max-width: 800px;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.bottomTitle {
+  font-family: var(--font-playfair), serif;
+  font-size: 3.5rem;
+  color: #fff;
+  margin-bottom: 1rem;
+}
+
+.bottomText {
+  font-size: 1.2rem;
+  color: rgba(255,255,255,0.9);
+  margin-bottom: 2.5rem;
+}
+
+/* ---------------- RESPONSIVE ---------------- */
+@media (max-width: 1024px) {
+  .heroGrid {
+    grid-template-columns: 1fr;
+  }
+  .heroLeft {
+    height: 500px;
+  }
+  .bentoGrid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: auto;
+  }
+  .bentoCardLarge {
+    grid-column: span 2;
+    min-height: 400px;
+  }
+  .sectionHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
   }
 }
 
-@media (max-width: 600px) {
-  .main {
-    padding: 48px 24px;
+@media (max-width: 768px) {
+  .quoteText {
+    font-size: 2.5rem;
   }
-
-  .intro {
-    gap: 16px;
+  .inlineImage {
+    width: 80px;
+    height: 35px;
   }
-
-  .intro h1 {
-    font-size: 32px;
-    line-height: 40px;
-    letter-spacing: -1.92px;
+  .heroCardDark h2 {
+    font-size: 2.5rem;
   }
-}
-
-@media (prefers-color-scheme: dark) {
-  .logo {
-    filter: invert();
+  .bentoGrid {
+    grid-template-columns: 1fr;
   }
-
-  .page {
-    --background: #000;
-    --foreground: #000;
-
-    --text-primary: #ededed;
-    --text-secondary: #999;
-
-    --button-primary-hover: #ccc;
-    --button-secondary-hover: #1a1a1a;
-    --button-secondary-border: #1a1a1a;
+  .bentoCardLarge {
+    grid-column: span 1;
   }
 }
